@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Master (AI)</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #e0d9c1;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            width: 80%;
+            max-width: 800px;
+            background: #2c2c2c;
+            padding: 2rem;
+            border: 2px solid #5c4033;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .story-output {
+            display: block;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: #242424;
+            border-left: 4px solid #8b0000;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            white-space: pre-wrap; /* Preserves formatting from the server */
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            background: #3d3d3d;
+            border: 1px solid #5c4033;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #a50000;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-top: 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>THE FORBIDDEN CRYPT</h1>
+        
+        {% if prev_choice %}
+        <label id="previous_choice" class="story-output">
+            {{ prev_choice }}
+        </label>
+        {% endif %}
+
+        {% if result %}
+        <label id="story-label" class="story-output">
+            {{ result }}
+        </label>
+        {% endif %}
+
+        <form action="/" method="POST" enctype="multipart/form-data" class="input-area">
+            <input 
+                type="text" 
+                name="user_choice" 
+                placeholder="Enter your action..." 
+                required 
+                autocomplete="off"
+                autofocus
+            >
+            <button type="submit">Execute</button>
+        </form>
+    </div>
+
+</body>
+</html>
