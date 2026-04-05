@@ -11,7 +11,7 @@ This project is a Flask web application written in Python and it communicates wi
 * **Game Host:** Remote LLM (Gemini).
 * **Setting:** The Forbidden Crypt (Procedurally described).
 * **Inputs:** Natural language input only.
-* **Outputs:** The game story (generated in real time).
+* **Outputs:** The game story (in the form of text, generated in real time).
 
 ---
 
